@@ -1,9 +1,14 @@
 import Link from "next/link";
 import { exigerAdmin } from "@/lib/admin";
-import FormulaireEvenement from "./FormulaireEvenement";
+import FormulaireEvenement from "../FormulaireEvenement";
 
 export default async function NouvelEvenement() {
-  await exigerAdmin();
+  const { supabase } = await exigerAdmin();
+
+  const { data: sourcesDisponibles } = await supabase
+    .from("sources")
+    .select("id, titre, editeur, type")
+    .order("cree_le", { ascending: false });
 
   return (
     <div className="space-y-5 pb-6 pt-4">
@@ -13,7 +18,7 @@ export default async function NouvelEvenement() {
       <h1 className="text-2xl font-semibold tracking-tight text-primary">
         Nouvel événement
       </h1>
-      <FormulaireEvenement />
+      <FormulaireEvenement sourcesDisponibles={sourcesDisponibles ?? []} />
     </div>
   );
 }
