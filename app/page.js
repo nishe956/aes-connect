@@ -1,7 +1,22 @@
 import Link from "next/link";
 import { ArrowRight, ShieldCheck } from "lucide-react";
+import { supabase } from "@/lib/supabase";
+import CarteEvenement from "@/components/CarteEvenement";
 
-export default function Accueil() {
+// Toujours lire la base au moment de la visite
+export const dynamic = "force-dynamic";
+
+export default async function Accueil() {
+  // Les 3 événements les plus importants (puis les plus récents)
+  const { data: reperes } = await supabase
+    .from("events")
+    .select(
+      "id, titre, slug, date_evenement, lieu, categorie, event_countries(pays), event_sources(count)"
+    )
+    .order("importance", { ascending: false })
+    .order("date_evenement", { ascending: false })
+    .limit(3);
+
   return (
     <div className="space-y-8 pb-6">
       <section className="pt-6 text-center">
@@ -30,11 +45,28 @@ export default function Accueil() {
         >
           Événements repères
         </h2>
-        <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-5">
-          <p className="text-on-surface-variant">
-            Les premiers événements arrivent bientôt.
-          </p>
-        </div>
+
+        {reperes?.length > 0 ? (
+          <>
+            <div className="space-y-3">
+              {reperes.map((e) => (
+                <CarteEvenement key={e.id} evenement={e} />
+              ))}
+            </div>
+            <Link
+              href="/chronologie"
+              className="inline-block text-sm font-semibold text-primary underline"
+            >
+              Voir toute la chronologie
+            </Link>
+          </>
+        ) : (
+          <div className="rounded-xl border border-outline-variant bg-surface-container-lowest p-5">
+            <p className="text-on-surface-variant">
+              Les premiers événements arrivent bientôt.
+            </p>
+          </div>
+        )}
       </section>
 
       <Link
