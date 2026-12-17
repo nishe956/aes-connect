@@ -32,6 +32,12 @@ export default async function Admin({ searchParams }) {
     .not("supprime_le", "is", null)
     .order("date_evenement", { ascending: false });
 
+  const { count: nombreNouvelles } = await supabase
+    .from("suggestions")
+    .select("id", { count: "exact", head: true })
+    .eq("statut", "nouvelle");
+  const nbNouvelles = nombreNouvelles ?? 0;
+
   const cleMessage = Object.keys(MESSAGES).find((cle) => params?.[cle]);
 
   return (
@@ -67,12 +73,25 @@ export default async function Admin({ searchParams }) {
         </p>
       ) : null}
 
-      <Link
-        href="/admin/evenements/nouveau"
-        className="inline-flex rounded-xl bg-primary px-6 py-3 font-semibold text-on-primary"
-      >
-        Nouvel événement
-      </Link>
+      <div className="flex flex-wrap gap-3">
+        <Link
+          href="/admin/evenements/nouveau"
+          className="inline-flex rounded-xl bg-primary px-6 py-3 font-semibold text-on-primary"
+        >
+          Nouvel événement
+        </Link>
+        <Link
+          href="/admin/suggestions"
+          className="inline-flex items-center gap-2 rounded-xl bg-surface-container-high px-6 py-3 font-semibold"
+        >
+          Suggestions reçues
+          {nbNouvelles > 0 ? (
+            <span className="rounded-full bg-primary px-2 py-0.5 text-xs text-on-primary">
+              {nbNouvelles}
+            </span>
+          ) : null}
+        </Link>
+      </div>
 
       <section aria-labelledby="liste" className="space-y-3">
         <h2 id="liste" className="text-lg font-semibold">

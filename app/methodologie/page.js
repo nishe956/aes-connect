@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export const metadata = { title: "Notre méthode" };
 
 const etapes = [
@@ -98,6 +100,20 @@ export default function Methodologie() {
             </div>
           ))}
         </dl>
+      </section>
+
+      <section className="rounded-xl bg-surface-container-low p-4">
+        <h2 className="font-semibold">Une erreur ? Dis-le-nous</h2>
+        <p className="mt-1 text-sm text-on-surface-variant">
+          Chaque personne peut proposer une correction ou un événement à
+          ajouter.
+        </p>
+        <Link
+          href="/suggestion"
+          className="mt-3 inline-flex rounded-xl bg-primary px-5 py-2.5 font-semibold text-on-primary"
+        >
+          Envoyer une suggestion
+        </Link>
       </section>
     </div>
   );

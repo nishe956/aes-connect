@@ -214,6 +214,15 @@ export default async function FicheEvenement({ params, searchParams }) {
       ) : null}
 
       <BoutonPartager slug={evenement.slug} titre={evenement.titre} />
+
+      <p className="text-center text-sm">
+        <Link
+          href={`/suggestion?evenement=${evenement.slug}`}
+          className="font-semibold text-primary underline"
+        >
+          Signaler une erreur sur cet événement
+        </Link>
+      </p>
     </article>
   );
 }
